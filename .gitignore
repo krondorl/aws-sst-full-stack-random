@@ -3,5 +3,5 @@
 .sst
 
 node_modules
-
+dist
 mcp-calls.log
