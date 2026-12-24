@@ -1,0 +1,42 @@
+<!--
+    MIT License
+    Copyright (c) 2026– Adam Burucs
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Random Number Generator</title>
+  </head>
+  <body>
+    <h1>Random Number Generator</h1>
+
+    <button id="generate">Generate number</button>
+
+    <p id="result">No number generated</p>
+
+    <script type="module">
+      const API_URL = import.meta.env.VITE_API_URL || "http://localhost:3000";
+
+      const button = document.querySelector("#generate");
+      const result = document.querySelector("#result");
+
+      button.addEventListener("click", async () => {
+        try {
+          const response = await fetch(`${API_URL}/random`);
+
+          if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`);
+          }
+
+          const data = await response.json();
+
+          result.textContent = data.number;
+        } catch (error) {
+          result.textContent = error.message;
+        }
+      });
+    </script>
+  </body>
+</html>

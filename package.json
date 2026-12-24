@@ -1,0 +1,24 @@
+{
+  "name": "aws-sst-full-stack-random",
+  "version": "1.0.0",
+  "description": "A full-stack random number generator using SST",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "aws",
+    "sst",
+    "full-stack",
+    "random"
+  ],
+  "author": "Adam Burucs",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "sst": "4.17.2"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "8.10.165"
+  }
+}

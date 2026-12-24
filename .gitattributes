@@ -1,0 +1,8 @@
+# Normalize text to LF in Git and in working trees.
+* text=auto eol=lf
+
+# Keep executable scripts in their expected formats.
+/backend/mvnw text eol=lf
+*.sh text eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf

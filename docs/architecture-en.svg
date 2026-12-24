@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" xml:lang="en" role="img" aria-labelledby="title desc">
+  <title id="title">SST Random Number — AWS Architecture</title>
+  <desc id="desc">The browser loads the static web application hosted in S3 through CloudFront and sends an HTTPS GET /random request to the API Gateway HTTP API. API Gateway reaches the ECS Fargate service running in the VPC on port 3000 via a private integration using VPC Link and Cloud Map service discovery.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#334155"/></marker>
+    <marker id="arrow-blue" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#2563eb"/></marker>
+    <marker id="arrow-gray" markerWidth="10" markerHeight="10" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L8 4 L0 8 Z" fill="#64748b"/></marker>
+    <style>
+      text { font-family: 'Segoe UI', Arial, sans-serif; fill: #17243b; }
+      .title { font-size: 34px; font-weight: 700; }
+      .sub { font-size: 17px; fill: #526179; }
+      .section { font-size: 15px; font-weight: 700; letter-spacing: 1.4px; fill: #526179; }
+      .name { font-size: 20px; font-weight: 700; }
+      .detail { font-size: 15px; fill: #43536b; }
+      .small { font-size: 13px; fill: #526179; }
+      .label { font-size: 14px; font-weight: 600; fill: #334155; }
+      .code { font-family: Consolas, 'Courier New', monospace; font-size: 14px; fill: #43536b; }
+      .card { fill: #ffffff; stroke: #cbd5e1; stroke-width: 1.5; }
+      .flow { fill: none; stroke: #334155; stroke-width: 2.2; marker-end: url(#arrow); stroke-linejoin: round; }
+      .api { fill: none; stroke: #2563eb; stroke-width: 2.4; marker-end: url(#arrow-blue); stroke-linejoin: round; }
+      .control { fill: none; stroke: #64748b; stroke-dasharray: 6 5; stroke-width: 1.8; marker-end: url(#arrow-gray); stroke-linejoin: round; }
+    </style>
+  </defs>
+  <rect width="1440" height="900" fill="#f8fafc"/>
+  <rect x="0" y="0" width="1440" height="7" fill="#17243b"/>
+  <text x="52" y="59" class="title">SST Random Number</text>
+  <text x="52" y="89" class="sub">AWS architecture · static frontend and private Fargate API</text>
+  <g transform="translate(1180 37)">
+    <rect width="208" height="43" rx="8" fill="#e2e8f0"/>
+    <text x="104" y="27" text-anchor="middle" class="label">sst-random-number</text>
+  </g>
+
+  <!-- Public client and AWS cloud boundary -->
+  <text x="52" y="150" class="section">CLIENT</text>
+  <rect x="315" y="121" width="1073" height="624" rx="18" fill="#ffffff" stroke="#94a3b8" stroke-width="1.7"/>
+  <text x="341" y="151" class="section">AWS CLOUD</text>
+  <rect x="1301" y="133" width="61" height="29" rx="6" fill="#fff5e8"/>
+  <text x="1332" y="153" text-anchor="middle" class="label" fill="#9a580a">AWS</text>
+  <text x="341" y="184" class="small">Static web application</text>
+
+  <!-- Client -->
+  <rect x="52" y="331" width="208" height="143" rx="12" class="card"/>
+  <g transform="translate(69 350)" fill="none" stroke="#334155" stroke-width="2">
+    <rect width="38" height="27" rx="4"/><path d="M0 7h38 M5 3.5h2 M10 3.5h2 M15 3.5h2"/>
+  </g>
+  <text x="69" y="403" class="name">Browser</text>
+  <text x="69" y="427" class="detail">Static frontend</text>
+  <text x="69" y="449" class="detail">HTTPS requests</text>
+
+  <!-- StaticSite group -->
+  <rect x="341" y="199" width="1021" height="190" rx="12" fill="#f5f3ff" stroke="#ddd6fe" stroke-width="1.5"/>
+  <text x="360" y="225" class="label" fill="#6d28d9">sst.aws.StaticSite("Web")</text>
+  <rect x="360" y="241" width="258" height="124" rx="10" class="card"/>
+  <rect x="360" y="241" width="5" height="124" rx="2.5" fill="#7950c5"/>
+  <text x="380" y="272" class="name">CloudFront</text>
+  <text x="380" y="296" class="detail">CDN · HTTPS</text>
+  <text x="380" y="321" class="code">web.url</text>
+  <text x="380" y="343" class="small">Public frontend URL</text>
+  <rect x="721" y="241" width="254" height="124" rx="10" class="card"/>
+  <rect x="721" y="241" width="5" height="124" rx="2.5" fill="#16a34a"/>
+  <text x="741" y="272" class="name">Amazon S3</text>
+  <text x="741" y="296" class="detail">Static files</text>
+  <text x="741" y="321" class="code">./web/dist</text>
+  <text x="741" y="343" class="small">HTML, CSS, JavaScript</text>
+  <rect x="996" y="241" width="345" height="124" rx="10" class="card"/>
+  <text x="1016" y="271" class="label">Frontend build</text>
+  <text x="1016" y="296" class="code">npm run build</text>
+  <text x="1016" y="320" class="code">VITE_API_URL = api.url</text>
+  <text x="1016" y="343" class="small">API URL passed to the build</text>
+  <path d="M618 303 H721" class="flow"/>
+  <text x="669" y="291" text-anchor="middle" class="small">Origin</text>
+
+  <!-- Browser to CDN -->
+  <path d="M156 331 V303 H360" class="flow"/>
+  <rect x="207" y="273" width="100" height="23" rx="4" fill="#f8fafc"/>
+  <text x="257" y="289" text-anchor="middle" class="label">HTTPS</text>
+
+  <!-- API Gateway outside VPC -->
+  <text x="341" y="424" class="section">API</text>
+  <rect x="341" y="440" width="283" height="232" rx="12" class="card"/>
+  <rect x="341" y="440" width="5" height="232" rx="2.5" fill="#c02683"/>
+  <text x="361" y="471" class="name">API Gateway</text>
+  <text x="361" y="494" class="detail">HTTP API · RandomApi</text>
+  <rect x="361" y="510" width="242" height="34" rx="6" fill="#eff6ff"/>
+  <text x="374" y="532" class="code" style="fill:#1d4ed8;font-weight:700">GET /random</text>
+  <text x="361" y="570" class="label">CORS</text>
+  <text x="361" y="592" class="code">allowOrigins: ["*"]</text>
+  <text x="361" y="614" class="code">allowMethods: ["GET"]</text>
+  <text x="361" y="646" class="code" style="fill:#1d4ed8">api.url</text>
+  <path d="M156 474 V564 H341" class="api"/>
+  <text x="166" y="534" class="label" style="fill:#1d4ed8">HTTPS</text>
+  <text x="166" y="554" class="small" style="fill:#1d4ed8">GET /random</text>
+
+  <!-- VPC -->
+  <rect x="658" y="410" width="704" height="309" rx="12" fill="#f0fdf4" stroke="#5caa7b" stroke-width="1.5"/>
+  <text x="677" y="439" class="section" style="fill:#217647">VPC · MYVPC</text>
+  <rect x="678" y="471" width="135" height="90" rx="9" class="card"/>
+  <text x="745.5" y="498" text-anchor="middle" class="name" style="font-size:17px">VPC Link</text>
+  <text x="745.5" y="521" text-anchor="middle" class="small">Private</text>
+  <text x="745.5" y="541" text-anchor="middle" class="small">integration</text>
+
+  <!-- Cluster -->
+  <rect x="981" y="453" width="360" height="244" rx="11" fill="#fff7ed" stroke="#f6c68a" stroke-width="1.5"/>
+  <text x="999" y="482" class="label" style="fill:#a65313">Amazon ECS Cluster · MyCluster</text>
+  <rect x="1000" y="495" width="322" height="182" rx="10" class="card"/>
+  <rect x="1000" y="495" width="5" height="182" rx="2.5" fill="#e87913"/>
+  <text x="1020" y="525" class="name">AWS Fargate</text>
+  <text x="1020" y="549" class="detail">ECS Service · RandomService</text>
+  <text x="1020" y="575" class="code">0.25 vCPU  /  0.5 GB</text>
+  <text x="1020" y="599" class="code">Port: 3000</text>
+  <line x1="1020" y1="611" x2="1302" y2="611" stroke="#e2e8f0"/>
+  <text x="1020" y="635" class="detail">Container build</text>
+  <text x="1020" y="658" class="code">./api/Dockerfile</text>
+
+  <rect x="678" y="594" width="273" height="103" rx="9" class="card"/>
+  <rect x="678" y="594" width="5" height="103" rx="2.5" fill="#0f766e"/>
+  <text x="698" y="622" class="name" style="font-size:18px">AWS Cloud Map</text>
+  <text x="698" y="645" class="detail">Service discovery</text>
+  <text x="698" y="668" class="code" style="font-size:13px">cloudmapService.arn</text>
+  <path d="M624 516 H678" class="api"/>
+  <path d="M813 516 H965 V556 H1000" class="api"/>
+  <text x="889" y="505" text-anchor="middle" class="small" style="fill:#1d4ed8">Backend traffic</text>
+  <path d="M745 561 V594" class="control"/>
+  <path d="M1000 645 H951" class="control"/>
+
+  <!-- Output and legend -->
+  <rect x="52" y="768" width="1336" height="91" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="73" y="795" class="section">DEPLOYMENT OUTPUTS</text>
+  <text x="73" y="827" class="code">frontend: web.url</text>
+  <text x="264" y="827" class="code">api: api.url</text>
+  <line x1="446" y1="787" x2="446" y2="840" stroke="#e2e8f0"/>
+  <text x="470" y="795" class="section">LEGEND</text>
+  <path d="M470 827 H510" class="flow"/><text x="523" y="832" class="small">Frontend traffic</text>
+  <path d="M688 827 H728" class="api"/><text x="741" y="832" class="small">API traffic</text>
+  <path d="M870 827 H910" class="control"/><text x="923" y="832" class="small">Discovery / registration</text>
+  <text x="52" y="882" class="small">Source: sst.config.ts · Logical architecture; network subnets and resources automatically managed by SST are not shown in detail.</text>
+</svg>
